@@ -1,0 +1,24 @@
+FITCONTROL — PACOTE PREPARADO PARA PUBLICAÇÃO WEB
+
+O QUE FOI AJUSTADO
+- Adicionado Gunicorn para executar Flask em hospedagem.
+- Adicionado render.yaml com configuração de publicação.
+- Banco de dados inicializado também quando o servidor Gunicorn importa o aplicativo.
+- Configuração de chave secreta por variável de ambiente.
+
+PUBLICAÇÃO NO RENDER
+1. Crie/entre em uma conta em https://render.com/.
+2. Crie um repositório no GitHub em https://github.com/ e envie os arquivos desta pasta.
+   A estrutura app.py, requirements.txt, render.yaml, templates/ e static/ deve ficar na raiz.
+3. No Render, escolha New > Blueprint (ou New > Web Service) e conecte o repositório.
+4. Se usar Blueprint, o Render lerá render.yaml. Se usar Web Service manual:
+   Runtime: Python 3
+   Build Command: pip install -r requirements.txt
+   Start Command: gunicorn app:app
+5. Aguarde o deploy. O Render mostrará um endereço https://nome-do-servico.onrender.com.
+
+IMPORTANTE
+- O link público só será criado depois de você autorizar a conexão com o GitHub e concluir a publicação na sua conta.
+- O plano gratuito do Render pode suspender o serviço após período sem uso; a primeira abertura depois disso pode demorar.
+- ATENÇÃO AO BANCO: este protótipo usa SQLite em arquivo local. Em hospedagem gratuita sem disco persistente, os dados podem ser perdidos em reinicializações/redeploys. Para demonstração acadêmica, use dados fictícios. Para uso contínuo, migre para PostgreSQL ou configure armazenamento persistente.
+- Este protótipo não possui login administrativo, não deve receber CPFs reais e não está pronto para uso comercial. Para produção, implemente autenticação, autorização, proteção CSRF, HTTPS, backups e controles LGPD.
