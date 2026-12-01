@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block conteudo %}<div class="cabecalho-linha"><div><h1>Alunos</h1><p class="subtitulo">Consulte os cadastros e a validade dos planos.</p></div>
+<a class="botao" href="{{ url_for('novo_aluno') }}">+ Novo aluno</a></div>
+<form class="busca" method="get"><input name="busca" placeholder="Buscar por nome ou CPF" value="{{ busca }}"><button>Pesquisar</button></form>
+<table><thead><tr><th>Nome</th><th>CPF</th><th>Telefone</th><th>Plano</th><th>Validade</th><th>Situação</th></tr></thead><tbody>
+{% for a in alunos %}<tr><td>{{ a.nome }}</td><td>{{ a.cpf }}</td><td>{{ a.telefone or '-' }}</td><td>{{ a.plano }}</td><td>{{ a.validade }}</td>
+<td><span class="status {{ 'liberado' if a.situacao == 'Ativo' else 'bloqueado' }}">{{ a.situacao }}</span></td></tr>
+{% else %}<tr><td colspan="6">Nenhum aluno encontrado.</td></tr>{% endfor %}</tbody></table>{% endblock %}

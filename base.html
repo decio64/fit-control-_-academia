@@ -1,0 +1,9 @@
+<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FitControl | Academia</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><header class="topo"><div class="marca">FIT<span>CONTROL</span></div><nav>
+<a href="{{ url_for('inicio') }}">Painel</a><a href="{{ url_for('listar_alunos') }}">Alunos</a>
+<a href="{{ url_for('novo_aluno') }}">Cadastrar</a><a href="{{ url_for('registrar_acesso') }}">Controle de acesso</a>
+<a href="{{ url_for('historico') }}">Histórico</a></nav></header>
+<main class="container">{% with mensagens = get_flashed_messages(with_categories=true) %}{% for categoria, mensagem in mensagens %}
+<div class="aviso {{ categoria }}">{{ mensagem }}</div>{% endfor %}{% endwith %}{% block conteudo %}{% endblock %}</main>
+<footer>FitControl • Protótipo acadêmico de controle de acesso</footer></body></html>

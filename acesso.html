@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block conteudo %}<h1>Controle de acesso</h1><p class="subtitulo">Digite o CPF do aluno para verificar a situação do plano.</p>
+<form method="post" class="formulario acesso-form"><label>CPF do aluno<input name="cpf" required autofocus placeholder="Digite o CPF cadastrado"></label>
+<button type="submit">Verificar e registrar acesso</button></form>
+{% if resultado %}<section class="resultado {{ 'ok' if resultado == 'LIBERADO' else 'nao' }}">
+{% if resultado == 'LIBERADO' %}<h2>ACESSO LIBERADO</h2><p>Aluno: <strong>{{ aluno.nome }}</strong></p><p>Plano: {{ aluno.plano }} • Válido até {{ aluno.validade }}</p>
+{% elif resultado == 'BLOQUEADO' %}<h2>ACESSO BLOQUEADO</h2><p>Aluno: <strong>{{ aluno.nome }}</strong></p><p>O plano venceu em {{ aluno.validade }}. Oriente o aluno a regularizar a mensalidade.</p>
+{% else %}<h2>ALUNO NÃO ENCONTRADO</h2><p>Verifique o CPF ou realize o cadastro.</p>{% endif %}</section>{% endif %}{% endblock %}

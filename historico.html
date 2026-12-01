@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block conteudo %}<h1>Histórico de acessos</h1><p class="subtitulo">Últimos 100 registros de tentativas de entrada.</p>
+<table><thead><tr><th>Aluno</th><th>CPF</th><th>Plano</th><th>Data e hora</th><th>Resultado</th></tr></thead><tbody>
+{% for r in registros %}<tr><td>{{ r.nome }}</td><td>{{ r.cpf }}</td><td>{{ r.plano }}</td><td>{{ r.data_hora|replace('T',' ') }}</td>
+<td><span class="status {{ 'liberado' if r.resultado == 'LIBERADO' else 'bloqueado' }}">{{ r.resultado }}</span></td></tr>
+{% else %}<tr><td colspan="5">Ainda não há registros.</td></tr>{% endfor %}</tbody></table>{% endblock %}

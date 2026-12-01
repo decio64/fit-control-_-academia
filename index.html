@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block conteudo %}<h1>Painel de controle</h1><p class="subtitulo">Visão geral da movimentação da academia.</p>
+<section class="cards"><article class="card"><span>Alunos cadastrados</span><strong>{{ total }}</strong></article>
+<article class="card"><span>Planos vigentes</span><strong>{{ ativos }}</strong></article>
+<article class="card"><span>Acessos registrados hoje</span><strong>{{ acessos_hoje }}</strong></article></section>
+<div class="cabecalho-linha"><h2>Últimos acessos</h2><a class="botao" href="{{ url_for('registrar_acesso') }}">Registrar entrada</a></div>
+<table><thead><tr><th>Aluno</th><th>CPF</th><th>Data e hora</th><th>Resultado</th></tr></thead><tbody>
+{% for item in ultimos %}<tr><td>{{ item.nome }}</td><td>{{ item.cpf }}</td><td>{{ item.data_hora|replace('T',' ') }}</td>
+<td><span class="status {{ 'liberado' if item.resultado == 'LIBERADO' else 'bloqueado' }}">{{ item.resultado }}</span></td></tr>
+{% else %}<tr><td colspan="4">Nenhum acesso registrado.</td></tr>{% endfor %}</tbody></table>{% endblock %}

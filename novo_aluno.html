@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block conteudo %}<h1>Cadastro de aluno</h1><p class="subtitulo">Informe os dados e a validade do plano.</p>
+<form method="post" class="formulario"><label>Nome completo<input name="nome" required maxlength="120"></label>
+<label>CPF<input name="cpf" required placeholder="Somente números ou com pontuação"></label>
+<label>Telefone<input name="telefone" placeholder="(11) 99999-9999"></label>
+<label>Plano<select name="plano" required><option>Mensal</option><option>Trimestral</option><option>Semestral</option><option>Anual</option></select></label>
+<label>Válido até<input type="date" name="validade" required></label><div class="acoes"><button type="submit">Salvar cadastro</button>
+<a class="botao secundario" href="{{ url_for('listar_alunos') }}">Cancelar</a></div></form>{% endblock %}
